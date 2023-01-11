@@ -6,7 +6,7 @@ import AuthForm from '../components/AuthForm'
 function SignUpPage() {
   return (
     <Center>
-      <Container width="lg" paddingX={2}>
+      <Container width="lg" paddingX={4} paddingY={8}>
         <AuthForm signUp />
       </Container>
     </Center>

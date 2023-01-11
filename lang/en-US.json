@@ -1,0 +1,10 @@
+{
+  "brand.name": "Campfire",
+  "auth.signUp": "Sign Up",
+  "auth.signIn": "Sign In",
+  "auth.username": "Username",
+  "auth.usernameRequirements": "Made up with A-Z, a-z, underline or dash, length in 2-48, case sensitive.",
+  "auth.password": "Password",
+  "auth.confirmPassword": "Confirm Password",
+  "auth.passwordRequirements": "Any secure password is ok."
+}

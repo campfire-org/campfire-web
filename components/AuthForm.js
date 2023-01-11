@@ -6,9 +6,11 @@ import {
   Stack,
   Button,
   Heading,
+  FormHelperText,
 } from '@chakra-ui/react'
+import { FormattedMessage, injectIntl } from 'react-intl'
 
-export default class AuthForm extends React.Component {
+class AuthForm extends React.Component {
   constructor(props) {
     super(props)
 
@@ -19,34 +21,59 @@ export default class AuthForm extends React.Component {
     }
   }
   render() {
+    const { formatMessage } = this.props.intl
+
     return (
       <Stack spacing={4}>
-        <Heading>{this.props.signUp ? 'Sign Up' : 'Sign In'}</Heading>
+        <Heading>
+          {this.props.signUp ? (
+            <FormattedMessage id="auth.signUp" />
+          ) : (
+            <FormattedMessage id="auth.signIn" />
+          )}
+        </Heading>
         <FormControl>
-          <FormLabel>Username</FormLabel>
+          <FormLabel>
+            <FormattedMessage id="auth.username" />
+          </FormLabel>
           <Input
             type="text"
-            placeholder="Username"
+            placeholder={formatMessage({ id: 'auth.username' })}
             isInvalid={this.state.username.match(/^[A-z0-9_-]{2,48}$/) === null}
             value={this.state.username}
             onChange={(ev) => this.setState({ username: ev.target.value })}
           />
+          {this.props.signUp ? (
+            <FormHelperText>
+              <FormattedMessage id="auth.usernameRequirements" />
+            </FormHelperText>
+          ) : null}
         </FormControl>
         <FormControl>
-          <FormLabel>Password</FormLabel>
+          <FormLabel>
+            <FormattedMessage id="auth.password" />
+          </FormLabel>
           <Input
             type="password"
-            placeholder="Password"
+            placeholder={formatMessage({ id: 'auth.password' })}
             value={this.state.password}
             onChange={(ev) => this.setState({ password: ev.target.value })}
           />
+          {this.props.signUp ? (
+            <FormHelperText>
+              <FormattedMessage id="auth.passwordRequirements" />
+            </FormHelperText>
+          ) : null}
         </FormControl>
         {this.props.signUp ? (
           <FormControl>
-            <FormLabel>Confirm Password</FormLabel>
+            <FormLabel>
+              <FormattedMessage id="auth.confirmPassword" />
+            </FormLabel>
             <Input
               type="password"
-              placeholder="Confirm Password"
+              placeholder={formatMessage({ id: 'auth.confirmPassword' })}
+              isInvalid={this.state.password !== this.state.confirmPassword}
               value={this.state.confirmPassword}
               onChange={(ev) =>
                 this.setState({ confirmPassword: ev.target.value })
@@ -55,9 +82,15 @@ export default class AuthForm extends React.Component {
           </FormControl>
         ) : null}
         <Button colorScheme="brand">
-          {this.props.signUp ? 'Sign Up' : 'Sign In'}
+          {this.props.signUp ? (
+            <FormattedMessage id="auth.signUp" />
+          ) : (
+            <FormattedMessage id="auth.signIn" />
+          )}
         </Button>
       </Stack>
     )
   }
 }
+
+export default injectIntl(AuthForm)

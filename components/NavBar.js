@@ -10,6 +10,7 @@ import {
   HStack,
   Link,
 } from '@chakra-ui/react'
+import { FormattedMessage } from 'react-intl'
 
 export default function NavBar() {
   const router = useRouter()
@@ -19,7 +20,7 @@ export default function NavBar() {
       <Box padding="2">
         <Heading size="md">
           <Link as={NextLink} href="/">
-            Campfire
+            <FormattedMessage id="brand.name" />
           </Link>
         </Heading>
       </Box>
@@ -32,7 +33,7 @@ export default function NavBar() {
             router.push('/sign-up')
           }}
         >
-          Sign Up
+          <FormattedMessage id="auth.signUp" />
         </Button>
         <Button
           size="sm"
@@ -40,7 +41,7 @@ export default function NavBar() {
             router.push('/sign-in')
           }}
         >
-          Sign In
+          <FormattedMessage id="auth.signIn" />
         </Button>
       </HStack>
     </Flex>

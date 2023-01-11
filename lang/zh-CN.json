@@ -1,0 +1,10 @@
+{
+  "brand.name": "围炉夜话",
+  "auth.signUp": "注册",
+  "auth.signIn": "登录",
+  "auth.username": "用户名",
+  "auth.usernameRequirements": "由英文字母、下划线或连字符组成，长度 2-48 个字符，大小写敏感。",
+  "auth.password": "密码",
+  "auth.confirmPassword": "确认密码",
+  "auth.passwordRequirements": "任何安全的密码都可以。"
+}
