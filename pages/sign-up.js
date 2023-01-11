@@ -1,15 +1,13 @@
 import React from 'react'
-import { Center, Container } from '@chakra-ui/react'
+import { Container } from '@chakra-ui/react'
 
 import AuthForm from '../components/AuthForm'
 
 function SignUpPage() {
   return (
-    <Center>
-      <Container width="lg" paddingX={4} paddingY={8}>
-        <AuthForm signUp />
-      </Container>
-    </Center>
+    <Container paddingY={8}>
+      <AuthForm signUp />
+    </Container>
   )
 }
 

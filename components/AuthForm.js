@@ -123,6 +123,7 @@ class AuthForm extends React.Component {
             <FormattedMessage id="auth.signIn" />
           )}
         </Heading>
+        {/* TODO: Prevent users from signing up/in if they have already signed in */}
         <form
           onSubmit={(ev) => {
             ev.preventDefault()
