@@ -10,6 +10,9 @@ import {
 } from '@chakra-ui/react'
 import { FormattedMessage, injectIntl } from 'react-intl'
 import CryptoJS from 'crypto-js'
+import axios from 'axios'
+import Cookies from 'js-cookie'
+import { withRouter } from 'next/router'
 
 class AuthForm extends React.Component {
   constructor(props) {
@@ -61,6 +64,7 @@ class AuthForm extends React.Component {
     )
 
     if (!username && !password && !confirmPassword) {
+      this.setState({ submitButtonIsLoading: true })
       if (this.props.signUp) {
         await this.signUp()
       }
@@ -72,9 +76,40 @@ class AuthForm extends React.Component {
     const passwordSha256 = CryptoJS.enc.Base64.stringify(
       CryptoJS.SHA256(this.state.password),
     )
+    await axios.post(
+      '/api/user/sign-up',
+      {},
+      {
+        headers: {
+          username: this.state.username,
+          'password-sha256': passwordSha256,
+        },
+      },
+    )
   }
 
-  async signIn() {}
+  async signIn() {
+    const passwordSha256 = CryptoJS.enc.Base64.stringify(
+      CryptoJS.SHA256(this.state.password),
+    )
+    const response = await axios.post(
+      '/api/user/sign-in',
+      {},
+      {
+        headers: {
+          username: this.state.username,
+          'password-sha256': passwordSha256,
+        },
+      },
+    )
+
+    Cookies.set('username', this.state.username)
+    Cookies.set('token', response.data['token'])
+
+    this.setState({ submitButtonIsLoading: false })
+
+    this.props.router.push('/')
+  }
 
   render() {
     const { formatMessage } = this.props.intl
@@ -170,4 +205,4 @@ class AuthForm extends React.Component {
   }
 }
 
-export default injectIntl(AuthForm)
+export default injectIntl(withRouter(AuthForm))

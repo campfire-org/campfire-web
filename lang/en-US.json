@@ -6,5 +6,7 @@
   "auth.usernameRequirements": "Made up with A-Z, a-z, numbers, underline or dash, length in 2-48, case sensitive.",
   "auth.password": "Password",
   "auth.confirmPassword": "Confirm Password",
-  "auth.passwordRequirements": "Any secure password is ok."
+  "auth.passwordRequirements": "Any secure password is ok.",
+  "auth.signOut": "Sign Out",
+  "about.about": "About"
 }
