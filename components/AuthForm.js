@@ -9,6 +9,7 @@ import {
   FormHelperText,
 } from '@chakra-ui/react'
 import { FormattedMessage, injectIntl } from 'react-intl'
+import CryptoJS from 'crypto-js'
 
 class AuthForm extends React.Component {
   constructor(props) {
@@ -18,13 +19,68 @@ class AuthForm extends React.Component {
       username: '',
       password: '',
       confirmPassword: '',
+      usernameIsInvalid: false,
+      passwordIsInvalid: false,
+      confirmPasswordIsInvalid: false,
+      submitDisabled: true,
+      submitButtonIsLoading: false,
     }
   }
+
+  usernameIsInvalid(username) {
+    const bool = username.match(/^[A-z0-9_-]{2,48}$/) === null
+    this.setState({
+      usernameIsInvalid: bool,
+    })
+    return bool
+  }
+
+  passwordIsInvalid(password) {
+    const bool = password === ''
+    this.setState({
+      passwordIsInvalid: bool,
+    })
+    return bool
+  }
+
+  confirmPasswordIsInvalid(confirmPassword) {
+    const bool = this.props.signUp
+      ? confirmPassword === '' || this.state.password !== confirmPassword
+      : false
+    this.setState({
+      confirmPasswordIsInvalid: bool,
+    })
+    return bool
+  }
+
+  async onSubmit() {
+    const username = this.usernameIsInvalid(this.state.username)
+    const password = this.passwordIsInvalid(this.state.password)
+    const confirmPassword = this.confirmPasswordIsInvalid(
+      this.state.confirmPassword,
+    )
+
+    if (!username && !password && !confirmPassword) {
+      if (this.props.signUp) {
+        await this.signUp()
+      }
+      await this.signIn()
+    }
+  }
+
+  async signUp() {
+    const passwordSha256 = CryptoJS.enc.Base64.stringify(
+      CryptoJS.SHA256(this.state.password),
+    )
+  }
+
+  async signIn() {}
+
   render() {
     const { formatMessage } = this.props.intl
 
     return (
-      <Stack spacing={4}>
+      <Stack spacing={6}>
         <Heading>
           {this.props.signUp ? (
             <FormattedMessage id="auth.signUp" />
@@ -32,62 +88,83 @@ class AuthForm extends React.Component {
             <FormattedMessage id="auth.signIn" />
           )}
         </Heading>
-        <FormControl>
-          <FormLabel>
-            <FormattedMessage id="auth.username" />
-          </FormLabel>
-          <Input
-            type="text"
-            placeholder={formatMessage({ id: 'auth.username' })}
-            isInvalid={this.state.username.match(/^[A-z0-9_-]{2,48}$/) === null}
-            value={this.state.username}
-            onChange={(ev) => this.setState({ username: ev.target.value })}
-          />
-          {this.props.signUp ? (
-            <FormHelperText>
-              <FormattedMessage id="auth.usernameRequirements" />
-            </FormHelperText>
-          ) : null}
-        </FormControl>
-        <FormControl>
-          <FormLabel>
-            <FormattedMessage id="auth.password" />
-          </FormLabel>
-          <Input
-            type="password"
-            placeholder={formatMessage({ id: 'auth.password' })}
-            value={this.state.password}
-            onChange={(ev) => this.setState({ password: ev.target.value })}
-          />
-          {this.props.signUp ? (
-            <FormHelperText>
-              <FormattedMessage id="auth.passwordRequirements" />
-            </FormHelperText>
-          ) : null}
-        </FormControl>
-        {this.props.signUp ? (
-          <FormControl>
-            <FormLabel>
-              <FormattedMessage id="auth.confirmPassword" />
-            </FormLabel>
-            <Input
-              type="password"
-              placeholder={formatMessage({ id: 'auth.confirmPassword' })}
-              isInvalid={this.state.password !== this.state.confirmPassword}
-              value={this.state.confirmPassword}
-              onChange={(ev) =>
-                this.setState({ confirmPassword: ev.target.value })
-              }
-            />
-          </FormControl>
-        ) : null}
-        <Button colorScheme="brand">
-          {this.props.signUp ? (
-            <FormattedMessage id="auth.signUp" />
-          ) : (
-            <FormattedMessage id="auth.signIn" />
-          )}
-        </Button>
+        <form
+          onSubmit={(ev) => {
+            ev.preventDefault()
+            this.onSubmit()
+          }}
+        >
+          <Stack spacing={4}>
+            <FormControl>
+              <FormLabel>
+                <FormattedMessage id="auth.username" />
+              </FormLabel>
+              <Input
+                type="text"
+                placeholder={formatMessage({ id: 'auth.username' })}
+                isInvalid={this.state.usernameIsInvalid}
+                value={this.state.username}
+                onChange={(ev) => {
+                  this.setState({ username: ev.target.value })
+                  this.usernameIsInvalid(ev.target.value)
+                }}
+              />
+              {this.props.signUp ? (
+                <FormHelperText>
+                  <FormattedMessage id="auth.usernameRequirements" />
+                </FormHelperText>
+              ) : null}
+            </FormControl>
+            <FormControl>
+              <FormLabel>
+                <FormattedMessage id="auth.password" />
+              </FormLabel>
+              <Input
+                type="password"
+                placeholder={formatMessage({ id: 'auth.password' })}
+                isInvalid={this.state.passwordIsInvalid}
+                value={this.state.password}
+                onChange={(ev) => {
+                  this.setState({ password: ev.target.value })
+                  this.passwordIsInvalid(ev.target.value)
+                }}
+              />
+              {this.props.signUp ? (
+                <FormHelperText>
+                  <FormattedMessage id="auth.passwordRequirements" />
+                </FormHelperText>
+              ) : null}
+            </FormControl>
+            {this.props.signUp ? (
+              <FormControl>
+                <FormLabel>
+                  <FormattedMessage id="auth.confirmPassword" />
+                </FormLabel>
+                <Input
+                  type="password"
+                  placeholder={formatMessage({ id: 'auth.confirmPassword' })}
+                  isInvalid={this.state.confirmPasswordIsInvalid}
+                  value={this.state.confirmPassword}
+                  onChange={(ev) => {
+                    this.setState({ confirmPassword: ev.target.value })
+                    this.confirmPasswordIsInvalid(ev.target.value)
+                  }}
+                />
+              </FormControl>
+            ) : null}
+            <Button
+              colorScheme="brand"
+              type="submit"
+              isLoading={this.state.submitButtonIsLoading}
+            >
+              {this.props.signUp ? (
+                <FormattedMessage id="auth.signUp" />
+              ) : (
+                <FormattedMessage id="auth.signIn" />
+              )}
+            </Button>
+          </Stack>
+        </form>
       </Stack>
     )
   }

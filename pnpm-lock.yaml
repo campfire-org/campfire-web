@@ -4,6 +4,7 @@ specifiers:
   '@chakra-ui/react': ^2.4.6
   '@emotion/react': ^11.10.5
   '@emotion/styled': ^11.10.5
+  crypto-js: ^4.1.1
   framer-motion: ^8.3.3
   js-cookie: ^3.0.1
   next: ^13.1.1
@@ -16,6 +17,7 @@ dependencies:
   '@chakra-ui/react': 2.4.6_spvfx5wvsocrjcwocu6q4trisi
   '@emotion/react': 11.10.5_react@18.2.0
   '@emotion/styled': 11.10.5_hp5f5nkljdiwilp4rgxyefcplu
+  crypto-js: 4.1.1
   framer-motion: 8.3.3_biqbaboplfbrettd7655fr4n2y
   js-cookie: 3.0.1
   next: 13.1.1_3duxcpitbtplz62feflag7fwby
@@ -1694,6 +1696,10 @@ packages:
       parse-json: 5.2.0
       path-type: 4.0.0
       yaml: 1.10.2
+    dev: false
+
+  /crypto-js/4.1.1:
+    resolution: {integrity: sha512-o2JlM7ydqd3Qk9CA0L4NL6mTzU2sdx96a+oOfPu8Mkl/PK51vSyoi8/rQ8NknZtk44vq15lmhAj9CIAGwgeWKw==}
     dev: false
 
   /css-box-model/1.2.1:
