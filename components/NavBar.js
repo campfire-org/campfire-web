@@ -13,19 +13,34 @@ import {
   MenuButton,
   MenuList,
   MenuItem,
+  Tooltip,
 } from '@chakra-ui/react'
 import { ChevronDownIcon } from '@chakra-ui/icons'
 import { FormattedMessage } from 'react-intl'
 import Cookies from 'js-cookie'
+import axios from 'axios'
 
 export default function NavBar() {
   const router = useRouter()
   const [signedIn, setSignedIn] = useState(false)
   const [username, setUsername] = useState(null)
+  const [displayName, setDisplayName] = useState(null)
 
   useEffect(() => {
     setSignedIn(typeof Cookies.get('token') === 'string')
     setUsername(Cookies.get('username'))
+    ;(async () => {
+      const response = await axios.post(
+        '/api/profile/get',
+        {},
+        {
+          headers: {
+            username: Cookies.get('username'),
+          },
+        },
+      )
+      setDisplayName(response.data.displayName)
+    })()
   })
 
   return (
@@ -42,14 +57,21 @@ export default function NavBar() {
         {signedIn ? (
           <Menu>
             {/* TODO: Implement sign out and about */}
-            <MenuButton as={Button} rightIcon={<ChevronDownIcon />} disabled>
-              {username}
-            </MenuButton>
+            <Tooltip label={'@' + username} placement="left">
+              <MenuButton
+                as={Button}
+                rightIcon={<ChevronDownIcon />}
+                fontSize="sm"
+                background="transparent"
+              >
+                {displayName ? displayName : username}
+              </MenuButton>
+            </Tooltip>
             <MenuList>
-              <MenuItem disabled>
+              <MenuItem isDisabled>
                 <FormattedMessage id="auth.signOut" />
               </MenuItem>
-              <MenuItem disabled>
+              <MenuItem isDisabled>
                 <FormattedMessage id="about.about" />
               </MenuItem>
             </MenuList>
@@ -57,7 +79,7 @@ export default function NavBar() {
         ) : (
           <>
             <Button
-              size="sm"
+              size="md"
               colorScheme="brand"
               onClick={() => {
                 router.push('/sign-up')
@@ -66,7 +88,7 @@ export default function NavBar() {
               <FormattedMessage id="auth.signUp" />
             </Button>
             <Button
-              size="sm"
+              size="md"
               onClick={() => {
                 router.push('/sign-in')
               }}
