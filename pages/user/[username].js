@@ -5,6 +5,7 @@ import {
   Container,
   Heading,
   Stack,
+  StackDivider,
   Avatar,
   Badge,
   Box,
@@ -74,7 +75,7 @@ function Profile() {
             </TabList>
             <TabPanels>
               <TabPanel paddingX={0}>
-                <Stack spacing={0}>
+                <Stack divider={<StackDivider />} spacing={1}>
                   {userInfo?.channels?.map((x) => (
                     <Box
                       key={x?.id}
@@ -82,18 +83,11 @@ function Profile() {
                       href={`/channel/${x.id}`}
                       textAlign="left"
                       padding={4}
-                      borderBottomWidth={1}
-                      borderBottomColor="gray.200"
                       transitionDuration="normal"
                       transitionProperty="background"
-                      _hover={{
-                        background: 'gray.200',
-                        borderRadius: 'md',
-                      }}
-                      _active={{
-                        background: 'gray.300',
-                        borderRadius: 'md',
-                      }}
+                      borderRadius="md"
+                      _hover={{ background: 'gray.200' }}
+                      _active={{ background: 'gray.300' }}
                       _focusVisible={{
                         boxShadow: 'outline',
                       }}
