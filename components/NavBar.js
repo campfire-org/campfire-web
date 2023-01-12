@@ -41,7 +41,7 @@ export default function NavBar() {
       )
       setDisplayName(response.data.displayName)
     })()
-  })
+  }, [])
 
   return (
     <Flex padding={2} alignItems="center" gap="2">
