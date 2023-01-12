@@ -8,5 +8,6 @@
   "auth.confirmPassword": "确认密码",
   "auth.passwordRequirements": "任何安全的密码都可以。",
   "auth.signOut": "退出登录",
-  "about.about": "关于"
+  "navbar.menu.profile": "我的",
+  "user.channels": "频道"
 }

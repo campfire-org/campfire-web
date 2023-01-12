@@ -27,20 +27,23 @@ export default function NavBar() {
   const [displayName, setDisplayName] = useState(null)
 
   useEffect(() => {
-    setSignedIn(typeof Cookies.get('token') === 'string')
+    const signedInCookies = typeof Cookies.get('token') === 'string'
+    setSignedIn(signedInCookies)
     setUsername(Cookies.get('username'))
-    ;(async () => {
-      const response = await axios.post(
-        '/api/profile/get',
-        {},
-        {
-          headers: {
-            username: Cookies.get('username'),
+    if (signedInCookies) {
+      ;(async () => {
+        const response = await axios.post(
+          '/api/profile/get',
+          {},
+          {
+            headers: {
+              username: Cookies.get('username'),
+            },
           },
-        },
-      )
-      setDisplayName(response.data.displayName)
-    })()
+        )
+        setDisplayName(response.data.displayName)
+      })()
+    }
   }, [])
 
   return (
@@ -66,11 +69,7 @@ export default function NavBar() {
               {displayName ? displayName : username}
             </MenuButton>
             <MenuList>
-              <MenuItem
-                onClick={() => {
-                  router.push(`/user/${username}`)
-                }}
-              >
+              <MenuItem as={NextLink} href={`/user/${username}`}>
                 <FormattedMessage id="navbar.menu.profile" />
               </MenuItem>
               <MenuDivider />
@@ -81,21 +80,10 @@ export default function NavBar() {
           </Menu>
         ) : (
           <>
-            <Button
-              size="md"
-              colorScheme="brand"
-              onClick={() => {
-                router.push('/sign-up')
-              }}
-            >
+            <Button size="md" colorScheme="brand" as={NextLink} href="/sign-up">
               <FormattedMessage id="auth.signUp" />
             </Button>
-            <Button
-              size="md"
-              onClick={() => {
-                router.push('/sign-in')
-              }}
-            >
+            <Button size="md" as={NextLink} href="/sign-in">
               <FormattedMessage id="auth.signIn" />
             </Button>
           </>

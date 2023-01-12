@@ -8,5 +8,6 @@
   "auth.confirmPassword": "Confirm Password",
   "auth.passwordRequirements": "Any secure password is ok.",
   "auth.signOut": "Sign Out",
-  "navbar.menu.profile": "Profile"
+  "navbar.menu.profile": "Profile",
+  "user.channels": "Channels"
 }
