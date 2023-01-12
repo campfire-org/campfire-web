@@ -15,6 +15,7 @@ import {
   Tab,
   TabPanel,
   Text,
+  useColorModeValue,
 } from '@chakra-ui/react'
 import axios from 'axios'
 import { FormattedMessage } from 'react-intl'
@@ -28,7 +29,7 @@ function Profile() {
   useEffect(() => {
     ;(async () => {
       if (typeof username === 'string') {
-        const profile = await axios.post(
+        const fetchedProfileInfo = await axios.post(
           '/api/profile/get',
           {},
           {
@@ -37,9 +38,9 @@ function Profile() {
             },
           },
         )
-        setDisplayName(profile.data.displayName)
+        setDisplayName(fetchedProfileInfo.data.displayName)
 
-        const userInfo = await axios.post(
+        const fetchedUserInfo = await axios.post(
           '/api/user/get',
           {},
           {
@@ -48,7 +49,7 @@ function Profile() {
             },
           },
         )
-        setUserInfo(userInfo.data)
+        setUserInfo(fetchedUserInfo.data)
       }
     })()
   }, [username])
@@ -86,8 +87,18 @@ function Profile() {
                       transitionDuration="normal"
                       transitionProperty="background"
                       borderRadius="md"
-                      _hover={{ background: 'gray.200' }}
-                      _active={{ background: 'gray.300' }}
+                      _hover={{
+                        background: useColorModeValue(
+                          'gray.200',
+                          'whiteAlpha.300',
+                        ),
+                      }}
+                      _active={{
+                        background: useColorModeValue(
+                          'gray.300',
+                          'whiteAlpha.400',
+                        ),
+                      }}
                       _focusVisible={{
                         boxShadow: 'outline',
                       }}
