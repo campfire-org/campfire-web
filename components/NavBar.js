@@ -67,7 +67,7 @@ export default function NavBar() {
       <Box padding="2">
         <Heading size="md">
           <Link as={NextLink} href="/">
-            <FormattedMessage id="brand.name" />
+            <FormattedMessage id="brandName" />
           </Link>
         </Heading>
       </Box>
@@ -75,7 +75,6 @@ export default function NavBar() {
       <HStack spacing={2}>
         {signedIn ? (
           <Menu>
-            {/* TODO: Implement sign out and about */}
             <MenuButton
               as={Button}
               rightIcon={<ChevronDownIcon />}
@@ -86,21 +85,21 @@ export default function NavBar() {
             </MenuButton>
             <MenuList>
               <MenuItem as={NextLink} href={`/user/${username}`}>
-                <FormattedMessage id="navbar.menu.profile" />
+                <FormattedMessage id="profile" />
               </MenuItem>
               <MenuDivider />
               <MenuItem onClick={signOut}>
-                <FormattedMessage id="auth.signOut" />
+                <FormattedMessage id="signOut" />
               </MenuItem>
             </MenuList>
           </Menu>
         ) : (
           <>
             <Button size="md" colorScheme="brand" as={NextLink} href="/sign-up">
-              <FormattedMessage id="auth.signUp" />
+              <FormattedMessage id="signUp" />
             </Button>
             <Button size="md" as={NextLink} href="/sign-in">
-              <FormattedMessage id="auth.signIn" />
+              <FormattedMessage id="signIn" />
             </Button>
           </>
         )}

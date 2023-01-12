@@ -119,9 +119,9 @@ class AuthForm extends React.Component {
       <Stack spacing={6}>
         <Heading>
           {this.props.signUp ? (
-            <FormattedMessage id="auth.signUp" />
+            <FormattedMessage id="signUp" />
           ) : (
-            <FormattedMessage id="auth.signIn" />
+            <FormattedMessage id="signIn" />
           )}
         </Heading>
         {/* FIXME: Prevent users from signing up/in if they have already signed in */}
@@ -134,11 +134,11 @@ class AuthForm extends React.Component {
           <Stack spacing={4}>
             <FormControl>
               <FormLabel>
-                <FormattedMessage id="auth.username" />
+                <FormattedMessage id="username" />
               </FormLabel>
               <Input
                 type="text"
-                placeholder={formatMessage({ id: 'auth.username' })}
+                placeholder={formatMessage({ id: 'username' })}
                 isInvalid={this.state.usernameIsInvalid}
                 value={this.state.username}
                 onChange={(ev) => {
@@ -148,18 +148,18 @@ class AuthForm extends React.Component {
               />
               {this.props.signUp ? (
                 <FormHelperText>
-                  <FormattedMessage id="auth.usernameRequirements" />
+                  <FormattedMessage id="usernameRequirements" />
                 </FormHelperText>
               ) : null}
             </FormControl>
             {/* TODO: Suggest users to set a secure password */}
             <FormControl>
               <FormLabel>
-                <FormattedMessage id="auth.password" />
+                <FormattedMessage id="password" />
               </FormLabel>
               <Input
                 type="password"
-                placeholder={formatMessage({ id: 'auth.password' })}
+                placeholder={formatMessage({ id: 'password' })}
                 isInvalid={this.state.passwordIsInvalid}
                 value={this.state.password}
                 onChange={(ev) => {
@@ -169,18 +169,18 @@ class AuthForm extends React.Component {
               />
               {this.props.signUp ? (
                 <FormHelperText>
-                  <FormattedMessage id="auth.passwordRequirements" />
+                  <FormattedMessage id="passwordRequirements" />
                 </FormHelperText>
               ) : null}
             </FormControl>
             {this.props.signUp ? (
               <FormControl>
                 <FormLabel>
-                  <FormattedMessage id="auth.confirmPassword" />
+                  <FormattedMessage id="confirmPassword" />
                 </FormLabel>
                 <Input
                   type="password"
-                  placeholder={formatMessage({ id: 'auth.confirmPassword' })}
+                  placeholder={formatMessage({ id: 'confirmPassword' })}
                   isInvalid={this.state.confirmPasswordIsInvalid}
                   value={this.state.confirmPassword}
                   onChange={(ev) => {
@@ -196,9 +196,9 @@ class AuthForm extends React.Component {
               isLoading={this.state.submitButtonIsLoading}
             >
               {this.props.signUp ? (
-                <FormattedMessage id="auth.signUp" />
+                <FormattedMessage id="signUp" />
               ) : (
-                <FormattedMessage id="auth.signIn" />
+                <FormattedMessage id="signIn" />
               )}
             </Button>
           </Stack>

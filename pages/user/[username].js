@@ -71,7 +71,7 @@ function Profile() {
           <Tabs>
             <TabList>
               <Tab>
-                <FormattedMessage id="user.channels" />
+                <FormattedMessage id="channels" />
               </Tab>
             </TabList>
             <TabPanels>

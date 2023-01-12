@@ -1,13 +1,14 @@
 {
-  "brand.name": "Campfire",
-  "auth.signUp": "Sign Up",
-  "auth.signIn": "Sign In",
-  "auth.username": "Username",
-  "auth.usernameRequirements": "Made up with A-Z, a-z, numbers, underline or dash, length in 2-48, case sensitive.",
-  "auth.password": "Password",
-  "auth.confirmPassword": "Confirm Password",
-  "auth.passwordRequirements": "Any secure password is ok.",
-  "auth.signOut": "Sign Out",
-  "navbar.menu.profile": "Profile",
-  "user.channels": "Channels"
+  "brandName": "Campfire",
+  "signUp": "Sign Up",
+  "signIn": "Sign In",
+  "username": "Username",
+  "usernameRequirements": "Made up with A-Z, a-z, numbers, underline or dash, length in 2-48, case sensitive.",
+  "password": "Password",
+  "confirmPassword": "Confirm Password",
+  "passwordRequirements": "Any secure password is ok.",
+  "signOut": "Sign Out",
+  "profile": "Profile",
+  "channels": "Channels",
+  "edit": "Edit"
 }
