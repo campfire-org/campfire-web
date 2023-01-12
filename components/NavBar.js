@@ -46,6 +46,22 @@ export default function NavBar() {
     }
   }, [])
 
+  async function signOut() {
+    await axios.post(
+      '/api/user/sign-out',
+      {},
+      {
+        headers: {
+          username: Cookies.get('username'),
+          token: Cookies.get('token'),
+        },
+      },
+    )
+    Cookies.remove('username')
+    Cookies.remove('token')
+    window?.location.reload()
+  }
+
   return (
     <Flex padding={2} alignItems="center" gap="2">
       <Box padding="2">
@@ -73,7 +89,7 @@ export default function NavBar() {
                 <FormattedMessage id="navbar.menu.profile" />
               </MenuItem>
               <MenuDivider />
-              <MenuItem isDisabled>
+              <MenuItem onClick={signOut}>
                 <FormattedMessage id="auth.signOut" />
               </MenuItem>
             </MenuList>

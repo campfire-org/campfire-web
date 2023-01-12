@@ -108,7 +108,8 @@ class AuthForm extends React.Component {
 
     this.setState({ submitButtonIsLoading: false })
 
-    this.props.router.push('/')
+    await this.props.router.push('/')
+    window?.location.reload()
   }
 
   render() {
@@ -123,7 +124,7 @@ class AuthForm extends React.Component {
             <FormattedMessage id="auth.signIn" />
           )}
         </Heading>
-        {/* TODO: Prevent users from signing up/in if they have already signed in */}
+        {/* FIXME: Prevent users from signing up/in if they have already signed in */}
         <form
           onSubmit={(ev) => {
             ev.preventDefault()
@@ -151,6 +152,7 @@ class AuthForm extends React.Component {
                 </FormHelperText>
               ) : null}
             </FormControl>
+            {/* TODO: Suggest users to set a secure password */}
             <FormControl>
               <FormLabel>
                 <FormattedMessage id="auth.password" />
