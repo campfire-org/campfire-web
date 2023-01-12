@@ -8,5 +8,5 @@
   "auth.confirmPassword": "Confirm Password",
   "auth.passwordRequirements": "Any secure password is ok.",
   "auth.signOut": "Sign Out",
-  "about.about": "About"
+  "navbar.menu.profile": "Profile"
 }

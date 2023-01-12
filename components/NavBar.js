@@ -13,7 +13,7 @@ import {
   MenuButton,
   MenuList,
   MenuItem,
-  Tooltip,
+  MenuDivider,
 } from '@chakra-ui/react'
 import { ChevronDownIcon } from '@chakra-ui/icons'
 import { FormattedMessage } from 'react-intl'
@@ -57,22 +57,25 @@ export default function NavBar() {
         {signedIn ? (
           <Menu>
             {/* TODO: Implement sign out and about */}
-            <Tooltip label={'@' + username} placement="left">
-              <MenuButton
-                as={Button}
-                rightIcon={<ChevronDownIcon />}
-                fontSize="sm"
-                background="transparent"
-              >
-                {displayName ? displayName : username}
-              </MenuButton>
-            </Tooltip>
+            <MenuButton
+              as={Button}
+              rightIcon={<ChevronDownIcon />}
+              fontSize="sm"
+              background="transparent"
+            >
+              {displayName ? displayName : username}
+            </MenuButton>
             <MenuList>
+              <MenuItem
+                onClick={() => {
+                  router.push(`/user/${username}`)
+                }}
+              >
+                <FormattedMessage id="navbar.menu.profile" />
+              </MenuItem>
+              <MenuDivider />
               <MenuItem isDisabled>
                 <FormattedMessage id="auth.signOut" />
-              </MenuItem>
-              <MenuItem isDisabled>
-                <FormattedMessage id="about.about" />
               </MenuItem>
             </MenuList>
           </Menu>
