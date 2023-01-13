@@ -81,7 +81,7 @@ function Profile() {
                     <Box
                       key={x?.id}
                       as={NextLink}
-                      href={`/channel/${x.id}`}
+                      href={`/channel/${x?.id}`}
                       textAlign="left"
                       padding={4}
                       transitionDuration="normal"

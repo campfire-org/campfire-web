@@ -10,5 +10,8 @@
   "signOut": "Sign Out",
   "profile": "Profile",
   "channels": "Channels",
-  "edit": "Edit"
+  "edit": "Edit",
+  "schedules": "Schedules",
+  "organizedBy": "Organized by {users}.",
+  "join": "Join"
 }
