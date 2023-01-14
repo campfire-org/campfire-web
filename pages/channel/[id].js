@@ -26,13 +26,14 @@ import {
   Avatar,
   Tooltip,
   StackDivider,
+  Badge,
 } from '@chakra-ui/react'
 import { EditIcon, ArrowForwardIcon } from '@chakra-ui/icons'
 import axios from 'axios'
 import Cookies from 'js-cookie'
 import { FormattedMessage, injectIntl } from 'react-intl'
-import moment from 'moment'
 import NextLink from 'next/link'
+import CircleIcon from '../../components/CircleIcon'
 
 function ChannelPage({ intl }) {
   const router = useRouter()
@@ -41,6 +42,7 @@ function ChannelPage({ intl }) {
   const [channelInfo, setChannelInfo] = useState(null)
   const [scheduleInfo, setScheduleInfo] = useState({})
   const [isLive, setIsLive] = useState(null)
+  const [liveSchedule, setLiveSchedule] = useState(null)
 
   useEffect(() => {
     setUsername(Cookies.get('username'))
@@ -64,8 +66,8 @@ function ChannelPage({ intl }) {
             {},
             { headers: { 'channel-id': channelId } },
           )
-          console.log(fetchedIsLive)
           setIsLive(fetchedIsLive.data?.isLive)
+          setLiveSchedule(fetchedIsLive.data?.liveSchedule)
         }
       }
     })()
@@ -125,8 +127,6 @@ function ChannelPage({ intl }) {
               href={`/play/${channelId}`}
               rightIcon={<ArrowForwardIcon />}
               colorScheme={isLive ? 'brand' : null}
-              isDisabled
-              // TODO: Enable after channel player is implemented
             >
               <FormattedMessage id="join" />
             </Button>
@@ -147,6 +147,16 @@ function ChannelPage({ intl }) {
                       <AccordionButton>
                         <HStack flex="1" textAlign="left">
                           <Heading size="md">#{scheduleId}</Heading>
+                          {liveSchedule === scheduleId ? (
+                            <Badge colorScheme="brand">
+                              <HStack spacing={1}>
+                                <CircleIcon />
+                                <Text>
+                                  <FormattedMessage id="live" />
+                                </Text>
+                              </HStack>
+                            </Badge>
+                          ) : null}
                           {/* TODO: Add relative time */}
                         </HStack>
                         <AccordionIcon />
@@ -184,7 +194,7 @@ function ChannelPage({ intl }) {
                           <Wrap>
                             {scheduleInfo[scheduleId]?.owners?.map(
                               ({ username }) => (
-                                <WrapItem>
+                                <WrapItem key={username}>
                                   <Tooltip label={'@' + username}>
                                     <Avatar
                                       name={username}
