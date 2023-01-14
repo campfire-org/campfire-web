@@ -18,10 +18,14 @@ import {
   AccordionButton,
   AccordionIcon,
   AccordionPanel,
-  Link,
   Flex,
   Spacer,
   Center,
+  Wrap,
+  WrapItem,
+  Avatar,
+  Tooltip,
+  StackDivider,
 } from '@chakra-ui/react'
 import { EditIcon, ArrowForwardIcon } from '@chakra-ui/icons'
 import axios from 'axios'
@@ -143,30 +147,57 @@ function ChannelPage({ intl }) {
                       <AccordionButton>
                         <HStack flex="1" textAlign="left">
                           <Heading size="md">#{scheduleId}</Heading>
-                          <Text color="GrayText">
-                            {/* FIXME: Locale config doesn't work */}
-                            {/* FIXME: Even time is wrong when meeting multiple schedules */}
-                            {moment()
-                              .locale(router.locale)
-                              .utc(scheduleInfo[scheduleId]?.startTime)
-                              .fromNow()}
-                          </Text>
+                          {/* TODO: Add relative time */}
                         </HStack>
                         <AccordionIcon />
                       </AccordionButton>
                       <AccordionPanel>
-                        <FormattedMessage
-                          id="organizedBy"
-                          values={{
-                            users: scheduleInfo[scheduleId]?.owners?.map(
+                        <HStack divider={<StackDivider />}>
+                          <Text
+                            fontSize="xs"
+                            textTransform="uppercase"
+                            fontWeight={700}
+                            color="GrayText"
+                          >
+                            {(() => {
+                              const s = new Date(
+                                scheduleInfo[scheduleId]?.startTime,
+                              )
+                              const day = [
+                                'Sun',
+                                'Mon',
+                                'Tue',
+                                'Wed',
+                                'Thu',
+                                'Fri',
+                                'Sat',
+                              ][s.getDay()]
+                              return `${day} · ${s.getFullYear()}/${
+                                s.getMonth() + 1
+                              }/${s.getDate()} · ${s.getHours()}:${
+                                s.getMinutes() < 10
+                                  ? '0' + s.getMinutes()
+                                  : s.getMinutes()
+                              }`
+                            })()}
+                          </Text>
+                          <Wrap>
+                            {scheduleInfo[scheduleId]?.owners?.map(
                               ({ username }) => (
-                                <Link as={NextLink} href={`/user/${username}`}>
-                                  @{username}
-                                </Link>
+                                <WrapItem>
+                                  <Tooltip label={'@' + username}>
+                                    <Avatar
+                                      name={username}
+                                      size="2xs"
+                                      as={NextLink}
+                                      href={`/user/${username}`}
+                                    />
+                                  </Tooltip>
+                                </WrapItem>
                               ),
-                            ),
-                          }}
-                        />
+                            )}
+                          </Wrap>
+                        </HStack>
                       </AccordionPanel>
                     </AccordionItem>
                   ))}
