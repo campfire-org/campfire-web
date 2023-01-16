@@ -40,6 +40,12 @@ function PlayerPage() {
     setSound(new Audio(nowPlayingMedia?.url))
   }, [])
 
+  useEffect(() => {
+    router.events.on('routeChangeStart', (url) => {
+      window.location.href = url
+    })
+  }, [])
+
   function updateSound() {
     // allows 0.05s delay
     if (nowPlayingProgress[0] / 1000 - sound.currentTime > 0.05) {
