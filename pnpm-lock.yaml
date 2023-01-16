@@ -5,6 +5,7 @@ specifiers:
   '@chakra-ui/react': ^2.4.6
   '@emotion/react': ^11.10.5
   '@emotion/styled': ^11.10.5
+  '@heroicons/react': ^2.0.13
   axios: ^1.2.2
   crypto-js: ^4.1.1
   framer-motion: ^8.3.3
@@ -21,6 +22,7 @@ dependencies:
   '@chakra-ui/react': 2.4.6_spvfx5wvsocrjcwocu6q4trisi
   '@emotion/react': 11.10.5_react@18.2.0
   '@emotion/styled': 11.10.5_hp5f5nkljdiwilp4rgxyefcplu
+  '@heroicons/react': 2.0.13_react@18.2.0
   axios: 1.2.2
   crypto-js: 4.1.1
   framer-motion: 8.3.3_biqbaboplfbrettd7655fr4n2y
@@ -1377,6 +1379,14 @@ packages:
       '@formatjs/intl-listformat': 7.1.7
       intl-messageformat: 10.2.5
       tslib: 2.4.1
+    dev: false
+
+  /@heroicons/react/2.0.13_react@18.2.0:
+    resolution: {integrity: sha512-iSN5XwmagrnirWlYEWNPdCDj9aRYVD/lnK3JlsC9/+fqGF80k8C7rl+1HCvBX0dBoagKqOFBs6fMhJJ1hOg1EQ==}
+    peerDependencies:
+      react: '>= 16'
+    dependencies:
+      react: 18.2.0
     dev: false
 
   /@motionone/animation/10.15.1:

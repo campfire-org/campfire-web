@@ -1,0 +1,30 @@
+.stack {
+  display: flex;
+  height: calc(100vh - 3.5rem);
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  flex-direction: column;
+
+  @media screen and (min-width: 48em) {
+    flex-direction: row;
+  }
+}
+
+.nowPlayingContainer {
+  width: 100%;
+}
+
+.nowPlaying {
+  width: 100%;
+}
+
+.playlist {
+  min-width: 18rem;
+  max-height: calc(100vh - 3.5rem);
+  overflow-y: auto;
+  margin-top: 2rem;
+
+  @media screen and (min-width: 48em) {
+    margin-inline-start: 3rem;
+  }
+}

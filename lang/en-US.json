@@ -13,5 +13,8 @@
   "edit": "Edit",
   "schedules": "Schedules",
   "join": "Join",
-  "live": "Live"
+  "live": "Live",
+  "nowPlaying": "Now Playing",
+  "playingNext": "Playing Next",
+  "channel": "Channel"
 }
