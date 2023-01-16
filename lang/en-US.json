@@ -16,5 +16,7 @@
   "live": "Live",
   "nowPlaying": "Now Playing",
   "playingNext": "Playing Next",
-  "channel": "Channel"
+  "channel": "Channel",
+  "play": "Play",
+  "stop": "Stop"
 }

@@ -7,7 +7,7 @@ import {
   Stack,
   StackDivider,
   Progress,
-  IconButton,
+  Button,
   Icon,
   Center,
   Spacer,
@@ -20,7 +20,6 @@ import { useRouter } from 'next/router'
 import NextLink from 'next/link'
 import { useState, useEffect } from 'react'
 import axios from 'axios'
-import { Howl, Howler } from 'howler'
 
 function PlayerPage() {
   const router = useRouter()
@@ -38,22 +37,24 @@ function PlayerPage() {
   const [sound, setSound] = useState(null)
 
   useEffect(() => {
-    setSound(new Howl({ src: [nowPlayingMedia?.url] }))
+    setSound(new Audio(nowPlayingMedia?.url))
   }, [])
 
   function updateSound() {
-    sound.seek(nowPlayingProgress[0] / 1000)
-
+    // allows 0.05s delay
+    if (nowPlayingProgress[0] / 1000 - sound.currentTime > 0.05) {
+      sound.currentTime = isNaN(nowPlayingProgress[0] / 1000)
+        ? 0
+        : (nowPlayingProgress[0] / 1000).toFixed(3)
+    }
     if (
       typeof nowPlayingMedia?.url !== 'undefined' &&
-      sound?._src !== nowPlayingMedia?.url
+      sound?.currentSrc !== encodeURI(nowPlayingMedia?.url)
     ) {
-      sound?.unload()
-      sound._src = nowPlayingMedia?.url
-      sound?.load()
-      if (isPlaying) {
-        sound?.play()
-      }
+      sound.src = encodeURI(nowPlayingMedia?.url)
+    }
+    if (isPlaying !== !sound?.paused) {
+      isPlaying ? sound?.play() : sound?.pause()
     }
   }
 
@@ -196,7 +197,7 @@ function PlayerPage() {
 
   function ToggleIsPlaying(t = !isPlaying) {
     setIsPlaying(t)
-    t ? sound.play() : sound.pause()
+    t ? sound?.play() : sound?.pause()
   }
 
   return (
@@ -233,15 +234,22 @@ function PlayerPage() {
               </Text>
             </Flex>
             <Box>
-              <IconButton
-                icon={<Icon>{isPlaying ? <StopIcon /> : <PlayIcon />}</Icon>}
-                size="sm"
+              <Button
+                leftIcon={
+                  <Icon>{isPlaying ? <StopIcon /> : <PlayIcon />}</Icon>
+                }
                 colorScheme={isPlaying || !isLive ? 'gray' : 'brand'}
                 isDisabled={!isLive}
                 onClick={() => {
                   ToggleIsPlaying()
                 }}
-              />
+              >
+                {isPlaying ? (
+                  <FormattedMessage id="stop" />
+                ) : (
+                  <FormattedMessage id="play" />
+                )}
+              </Button>
             </Box>
           </Stack>
         </Center>

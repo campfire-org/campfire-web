@@ -9,7 +9,6 @@ specifiers:
   axios: ^1.2.2
   crypto-js: ^4.1.1
   framer-motion: ^8.3.3
-  howler: ^2.2.3
   js-cookie: ^3.0.1
   moment: ^2.29.4
   next: ^13.1.1
@@ -27,7 +26,6 @@ dependencies:
   axios: 1.2.2
   crypto-js: 4.1.1
   framer-motion: 8.3.3_biqbaboplfbrettd7655fr4n2y
-  howler: 2.2.3
   js-cookie: 3.0.1
   moment: 2.29.4
   next: 13.1.1_3duxcpitbtplz62feflag7fwby
@@ -1895,10 +1893,6 @@ packages:
     resolution: {integrity: sha512-/gGivxi8JPKWNm/W0jSmzcMPpfpPLc3dY/6GxhX2hQ9iGj3aDfklV4ET7NjKpSinLpJ5vafa9iiGIEZg10SfBw==}
     dependencies:
       react-is: 16.13.1
-    dev: false
-
-  /howler/2.2.3:
-    resolution: {integrity: sha512-QM0FFkw0LRX1PR8pNzJVAY25JhIWvbKMBFM4gqk+QdV+kPXOhleWGCB6AiAF/goGjIHK2e/nIElplvjQwhr0jg==}
     dev: false
 
   /immutable/4.2.2:
