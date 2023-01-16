@@ -20,6 +20,7 @@ import { useRouter } from 'next/router'
 import NextLink from 'next/link'
 import { useState, useEffect } from 'react'
 import axios from 'axios'
+import { Howl, Howler } from 'howler'
 
 function PlayerPage() {
   const router = useRouter()
@@ -34,6 +35,27 @@ function PlayerPage() {
   const [nowPlayingMedia, setNowPlayingMedia] = useState({})
   const [nowPlayingProgress, setNowPlayingProgress] = useState([0, 1]) // [played, total]
   const [now, setNow] = useState(new Date().getTime())
+  const [sound, setSound] = useState(null)
+
+  useEffect(() => {
+    setSound(new Howl({ src: [nowPlayingMedia?.url] }))
+  }, [])
+
+  function updateSound() {
+    sound.seek(nowPlayingProgress[0] / 1000)
+
+    if (
+      typeof nowPlayingMedia?.url !== 'undefined' &&
+      sound?._src !== nowPlayingMedia?.url
+    ) {
+      sound?.unload()
+      sound._src = nowPlayingMedia?.url
+      sound?.load()
+      if (isPlaying) {
+        sound?.play()
+      }
+    }
+  }
 
   function msToTime(duration) {
     var seconds = Math.floor((duration / 1000) % 60),
@@ -131,6 +153,7 @@ function PlayerPage() {
         if (Object.hasOwnProperty.call(playlistInfo, playlistId)) {
           playlistInfo[playlistId]?.items.map(async (mediaId) => {
             if (typeof mediaInfo[mediaId] === 'undefined') {
+              // FIXME: Too many duplicated requests caused by state changes
               const fetchedMediaInfo = await axios.post(
                 '/api/media/get',
                 {},
@@ -167,11 +190,13 @@ function PlayerPage() {
       }
       setNowPlayingMedia(mediaInfo[current.id])
       setNowPlayingProgress([now - tempTime, mediaInfo[current.id]?.duration])
+      updateSound()
     }
   }, [now])
 
   function ToggleIsPlaying(t = !isPlaying) {
     setIsPlaying(t)
+    t ? sound.play() : sound.pause()
   }
 
   return (
