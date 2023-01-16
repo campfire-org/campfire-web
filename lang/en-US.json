@@ -18,5 +18,7 @@
   "playingNext": "Playing Next",
   "channel": "Channel",
   "play": "Play",
-  "stop": "Stop"
+  "stop": "Stop",
+  "settings": "Settings",
+  "displayName": "Display Name"
 }

@@ -88,6 +88,9 @@ export default function NavBar() {
               <MenuItem as={NextLink} href={`/user/${username}`}>
                 <FormattedMessage id="profile" />
               </MenuItem>
+              <MenuItem as={NextLink} href={`/settings`}>
+                <FormattedMessage id="settings" />
+              </MenuItem>
               <MenuDivider />
               <MenuItem onClick={signOut}>
                 <FormattedMessage id="signOut" />

@@ -16,5 +16,7 @@
   "live": "正在直播",
   "nowPlaying": "正在播放",
   "playingNext": "接着播放",
-  "channel": "频道"
+  "channel": "频道",
+  "settings": "设置",
+  "displayName": "显示名称"
 }
