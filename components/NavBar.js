@@ -59,6 +59,7 @@ export default function NavBar() {
     )
     Cookies.remove('username')
     Cookies.remove('token')
+    // TODO: Use router instead
     window?.location.reload()
   }
 
