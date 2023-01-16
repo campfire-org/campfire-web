@@ -236,7 +236,8 @@ function PlayerPage() {
               <IconButton
                 icon={<Icon>{isPlaying ? <StopIcon /> : <PlayIcon />}</Icon>}
                 size="sm"
-                colorScheme={isPlaying ? 'gray' : 'brand'}
+                colorScheme={isPlaying || !isLive ? 'gray' : 'brand'}
+                isDisabled={!isLive}
                 onClick={() => {
                   ToggleIsPlaying()
                 }}

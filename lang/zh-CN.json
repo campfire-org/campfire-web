@@ -8,9 +8,13 @@
   "confirmPassword": "确认密码",
   "passwordRequirements": "任何安全的密码都可以。",
   "signOut": "退出登录",
-  "profile": "个人信息",
+  "profile": "个人资料",
   "channels": "频道",
   "edit": "编辑",
   "schedules": "日程",
-  "join": "加入"
+  "join": "加入",
+  "live": "正在直播",
+  "nowPlaying": "正在播放",
+  "playingNext": "接着播放",
+  "channel": "频道"
 }
